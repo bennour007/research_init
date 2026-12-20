@@ -1,26 +1,32 @@
 ---
 name: khawarzm
-description: Track research with the Khawarzm protocol. Use in any project with a khawarzm/ folder, whenever ideas, hypotheses, predictions, measures or decisions are proposed, locked or implemented, or a session starts or ends.
+description: Keep a research project's Khawarzm record in chat. Use whenever a project has a khawarzm/ folder and ideas, papers, decisions, tasks or results come up, or the author says "log", "lock", "push" or asks for the state.
 ---
 
-# Khawarzm
+# Khawarzm in chat
 
-The rules are in `khawarzm/PROTOCOL.md`. This skill is a reminder of how to apply them.
+The rules are in `khawarzm/PROTOCOL.md`. This skill is how an assistant applies them during a conversation.
 
-## At the start of a session (PR-1)
+## At the start
 
-1. Read `research/LEDGER.md`, and `build/TASKS.md` if it has rows.
-2. Note what is open, what is locked, and what is blocked or stale.
-3. Trust the files over your memory or any summary (PR-12).
+1. Read the six tables in `khawarzm/`.
+2. Print the state in a few lines: locked signs, open signs, ready tasks, stale tasks, the latest results.
+3. Trust the tables over your memory or any summary of earlier chats.
 
-## During the session
+## During the conversation
 
-- **New idea:** add a LEDGER row with status `open`, link it `about` the claims it rests on, and append a `propose` act to LOG (PR-2).
-- **Review of an idea:** append a `cross-check` act with your verdict (PR-3).
-- **Never lock.** Only the author asserts, retracts, replaces, parks, drops or reopens (I-7). When the author locks something, record their exact words (PR-4).
-- **Before proposing a lock,** check I-2 (object, consequence, retract_if filled), I-3 (linked to a base and a lens or contrast claim) and I-5 (not resting on memory alone).
-- **Build agents** implement locked signs only (I-9) and report through `build/RESULTS.md` (PR-10).
+- When something worth recording comes up (a paper, a claim, a question, a hypothesis, a decision, a task, a result), **propose it as a delta** at the end of your reply. Do not write it yet.
+- Use the next free ID in each table, and add the `about` links a new sign needs.
+- **Never lock, drop, replace or reopen.** When the author decides, put their date and exact words in the delta, in the `signed` column.
+- Before a sign is locked, check rules 2 and 3: `object`, `consequence` and `retract_if` filled; resting on a `base` claim and a `lens` or `contrast` claim.
 
-## At the end of the session (PR-13)
+## Author commands
 
-End with a ledger delta: every row added or changed, by ID.
+| The author says | You do |
+|---|---|
+| `state` | print the state again |
+| `log` | write the last delta to the tables |
+| `lock D-7 "words"` (or drop, replace, reopen) | update the row, with the date and the words in `signed`, then write it |
+| `push` | commit the changes, with the IDs in the message, and push to the remote |
+
+Nothing is written without `log` or an author command, and nothing is pushed without `push`.

@@ -1,50 +1,29 @@
 # Instructions for AI agents
 
-This project follows the Khawarzm protocol. The rules are in [`khawarzm/PROTOCOL.md`](khawarzm/PROTOCOL.md); IDs such as I-9 or PR-8 refer to it.
+This project keeps its research record in [`khawarzm/`](khawarzm/). The rules are on one page: [`khawarzm/PROTOCOL.md`](khawarzm/PROTOCOL.md).
 
-## 1. Know your role
+## Before you work
 
-| You are | When | You may write |
-|---|---|---|
-| **assistant** | you discuss ideas with the author | open rows and `propose` / `cross-check` / `note` acts in `research/`; a draft `PLAN.md` |
-| **build agent** | you implement, test, run or report | `build/`, `R/`, `output/`, `writing/agents/` |
+1. Read `khawarzm/PROTOCOL.md`.
+2. Read the tables in `khawarzm/`. They are the source of truth, not your memory or a summary of earlier sessions.
 
-Only the **author** locks, retracts, replaces, parks, drops or reopens (I-7). If you are not sure which role you have, ask.
+## If you are discussing ideas with the author (assistant)
 
-## 2. Read before you work (PR-1)
+Follow [`khawarzm/SKILL.md`](khawarzm/SKILL.md): propose changes as a delta, and write only when the author says `log` or gives a command.
 
-1. `khawarzm/PROTOCOL.md` §2 (principles), §6 (invariants) and §8 (procedures).
-2. The state: `research/LEDGER.md` (what is open and locked) and `build/TASKS.md` (what is blocked or stale).
-3. **Build agents** also read `research/PLAN.md` and `build/`.
+## If you are doing the build (agent)
 
-The files are the source of truth. Never rebuild a decision from memory or from a conversation summary (PR-12). If a status is unclear, ask the author.
+- Work only on **ready** tasks in `khawarzm/tasks.md`: status `todo`, and every task in `after` is `done`.
+- Tasks implement **locked** signs only. An open idea, however good, is not part of the build.
+- The work happens upstream: code in `R/`, outputs in `output/`, MVP reports in `writing/agents/`.
+- When a task's `check` passes, set it to `done`. Add each result to `khawarzm/results.md`, with the code version and the prediction or hypothesis it tests.
+- You may add `open` signs if you think something should change. Never lock, drop, replace or reopen a sign, never edit a locked row, and never fill `signed`.
+- Never write in `writing/author/`, `writing/submission/`, `seeds/` or `data/`.
 
-## 3. Rules that matter most
-
-- Implement **locked signs only** (I-8, I-9). An open idea, however good, is not part of the plan.
-- **Never write** in `research/`, `writing/author/`, `writing/submission/`, `seeds/` or `data/` as a build agent (I-12).
-- Every task cites the signs it implements, and passes its gate first.
-- Code prints its metrics as `METRIC name=value` lines. Never type a metric by hand (I-14).
-- Every result tests a prediction or hypothesis (I-11). MVP reports go in `writing/agents/`.
-- To suggest a change to the research, add a **proposal** to `build/RESULTS.md` (§4.12). Never edit the ledger.
-
-## 4. Handing off from research to build (PR-8)
-
-From `research/PLAN.md`, write:
-
-1. `build/ARCHITECTURE.md`: the design and the modules.
-2. `build/ROLES.md`: who writes, reviews, tests code, tests concepts and faithfulness to the plan, tests results, interprets and reports.
-3. `build/MODULES.md`, `build/GATES.md` and `build/TASKS.md`.
-
-Then stop: the author approves the architecture and the gates before any code is written.
-
-## 5. Close every session (PR-13)
-
-End with a delta:
+## End every session with a delta
 
 ```
-Ledger delta
+Delta
 - new: <ID> · <status> · <title> · by <you>
-- changed: <ID> <old> → <new> · <evidence> · <date>
-- proposal: <X-ID> · pending · about <ID>
+- changed: <ID> <old> → <new>
 ```
